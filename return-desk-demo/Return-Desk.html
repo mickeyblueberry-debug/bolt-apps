@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Return Desk • Kit check</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:0 auto;background:#ebede6;color:#102f2e;font:16px/1.5 system-ui,sans-serif;padding:26px 4%}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.7px}small,code,.badge,.number{font:600 13px monospace;letter-spacing:.5px}
+code,.badge{display:inline-block;padding:6px 10px;background:#d3eee2;border-radius:6px;color:#0f5a46}
+h1{font-size:clamp(29px,4vw,47px);letter-spacing:-1.6px;line-height:1.12;margin:28px 0 8px}p{margin:0 0 21px;color:#425650}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{padding:21px;border-radius:16px;background:#fff;min-width:0}section+section{background:#123d38;color:#fff}
+h2{font-size:18px;margin:0;font-weight:650}button{cursor:pointer;background:#e6eae4;border:none;border-radius:8px;color:#1b3736;padding:10px 12px;font:600 14px system-ui}
+button.active,button:hover{background:#146857;color:white}button:focus-visible,textarea:focus{outline:2px solid #68b7a3}
+textarea{margin-top:16px;resize:vertical;display:block;width:100%;height:207px;background:#f8faf6;border:1px solid #c3cdc2;border-radius:9px;padding:12px;font:16px/1.7 monospace;tab-size:12;color:#123d38;white-space:pre;overflow:auto}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.item{display:flex;gap:6px;align-items:center;padding:11px 0;border-bottom:1px solid #366059;word-break:break-word}
+.item b{margin-left:auto;white-space:nowrap}.number{color:#92c4b8;min-width:27px}
+.miss{background:#ffd9ad;color:#723c10}.extra{background:#cedbfd;color:#284788}
+#out{margin-top:10px}.warning{padding:15px;background:#ffe4d7;color:#823112;border-radius:8px;font-weight:600}
+footer{margin-top:16px;font-size:13px;color:#425650}.brand span{background:#143c38;color:#d4fc92;border-radius:7px;padding:3px 8px}
+@media(max-width:720px){main{grid-template-columns:1fr}section{padding:15px}textarea{height:184px;font-size:14px}header{gap:7px}header small{font-size:11px}body{padding:16px 3%}}
+</style>
+<header><div class="brand"><span>↩</span> Return Desk</div><small>OFFLINE PREVIEW · INDEPENDENT JS RUNNER</small></header>
+<h1>What came back?</h1>
+<p>Paste three columns with tabs or vertical bars. Use counts from 0 to 9 per item.</p>
+<main><section><div class="row"><h2><label for="src">Checkout sheet</label></h2><code>=kitback</code></div>
+<textarea id="src" spellcheck="false"></textarea>
+<nav><button>Partial return</button><button>Bad row</button><button>All back</button></nav>
+</section>
+<section><div class="row"><h2>Return check</h2><button id="copy">Copy report</button></div><div id="out" aria-live="polite"></div></section></main>
+<footer><span>Return Desk 1.0.0 · Rules from the signed .boltpack</span><span>Local data only</span></footer>
+<script>
+const ops=[{"replace":{"from":"^[^~]*~[\\s\\S]*$","to":"invalid marker","flags":"g"}},{"replace":{"from":"\\r\\n?|\\n","to":"↵","flags":"g"}},{"replace":{"from":"^↵+|↵+$","to":"","flags":"g"}},{"replace":{"from":"↵↵","to":"↵invalid↵","flags":"g"}},{"replace":{"from":"^(?:Item\\tOut\\tBack|Item\\|Out\\|Back)(?:↵|$)","to":"","flags":"i"}},{"replace":{"from":"^$","to":"empty input","flags":"g"}},{"replace":{"from":"(^|↵)([^↵]+)","to":"$1~$2~","flags":"g"}},{"replace":{"from":"(^|↵)~([A-Za-z0-9][A-Za-z0-9 ._+/-]{0,47}?)[ ]*[\\t|][ ]*([0-9])[ ]*[\\t|][ ]*([0-9])[ ]*~","to":"$1$2:$3$4","flags":"g"}},{"replace":{"from":"^[^~]*~[\\s\\S]*$","to":"STOP | Check all rows. Use Item | Out | Back with counts 0-9.","flags":"g"}},{"replace":{"from":":(?:09)","to":"  /  EXTRA 9","flags":"g"}},{"replace":{"from":":(?:08|19)","to":"  /  EXTRA 8","flags":"g"}},{"replace":{"from":":(?:07|18|29)","to":"  /  EXTRA 7","flags":"g"}},{"replace":{"from":":(?:06|17|28|39)","to":"  /  EXTRA 6","flags":"g"}},{"replace":{"from":":(?:05|16|27|38|49)","to":"  /  EXTRA 5","flags":"g"}},{"replace":{"from":":(?:04|15|26|37|48|59)","to":"  /  EXTRA 4","flags":"g"}},{"replace":{"from":":(?:03|14|25|36|47|58|69)","to":"  /  EXTRA 3","flags":"g"}},{"replace":{"from":":(?:02|13|24|35|46|57|68|79)","to":"  /  EXTRA 2","flags":"g"}},{"replace":{"from":":(?:01|12|23|34|45|56|67|78|89)","to":"  /  EXTRA 1","flags":"g"}},{"replace":{"from":":(?:00|11|22|33|44|55|66|77|88|99)","to":"  /  OK","flags":"g"}},{"replace":{"from":":(?:10|21|32|43|54|65|76|87|98)","to":"  /  MISSING 1","flags":"g"}},{"replace":{"from":":(?:20|31|42|53|64|75|86|97)","to":"  /  MISSING 2","flags":"g"}},{"replace":{"from":":(?:30|41|52|63|74|85|96)","to":"  /  MISSING 3","flags":"g"}},{"replace":{"from":":(?:40|51|62|73|84|95)","to":"  /  MISSING 4","flags":"g"}},{"replace":{"from":":(?:50|61|72|83|94)","to":"  /  MISSING 5","flags":"g"}},{"replace":{"from":":(?:60|71|82|93)","to":"  /  MISSING 6","flags":"g"}},{"replace":{"from":":(?:70|81|92)","to":"  /  MISSING 7","flags":"g"}},{"replace":{"from":":(?:80|91)","to":"  /  MISSING 8","flags":"g"}},{"replace":{"from":":(?:90)","to":"  /  MISSING 9","flags":"g"}},{"split":"↵"}]
+function run(s,ops){
+  for(const step of ops){
+    if(step.replace){
+      const {from,to,flags}=step.replace
+      s=s.replace(new RegExp(from,flags),to)
+    }else if(step.split) s=s.split(step.split).join('\n')
+    else throw Error('Unexpected operation')
+  }
+  return s
+}
+const presets=[['1','2','3','2'],['1','','3','2'],['1','4','2','2']]
+const buttons=[...document.querySelectorAll('nav button')]
+const src=document.querySelector('#src'),out=document.querySelector('#out'),copy=document.querySelector('#copy')
+function render(i=-1){
+ buttons.forEach((b,j)=>b.classList.toggle('active',i===j))
+ const result=run(src.value,ops)
+ out.replaceChildren()
+ copy.textContent='Copy report'
+ copy.disabled=result.startsWith('STOP')
+ if(copy.disabled){let m=document.createElement('div');m.className='warning';m.textContent=result;out.append(m);return}
+ result.split('\n').forEach((line,n)=>{
+ const k=line.lastIndexOf('  /  '),name=line.slice(0,k),msg=line.slice(k+5)
+ let d=document.createElement('div'),id=document.createElement('span'),tag=document.createElement('b')
+ d.className='item';id.className='number';id.textContent=String(n+1).padStart(2,'0')
+ tag.className='badge '+(msg==='OK'?'':msg.startsWith('MISSING')?'miss':'extra')
+ tag.textContent=msg;d.append(id,name,tag);out.append(d)
+ })
+}
+buttons.forEach((b,i)=>b.onclick=()=>{
+ src.value='Item\tOut\tBack\n'+['Body','Battery','Cable','Lens cap'].map((n,j)=>[n,[1,4,2,2][j],presets[i][j]].join('\t')).join('\n')
+ render(i)
+})
+src.oninput=()=>render()
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(run(src.value,ops));copy.textContent='Copied'}catch{copy.textContent='Select report';let r=document.createRange();r.selectNodeContents(out);window.getSelection().removeAllRanges();window.getSelection().addRange(r)}}
+buttons[0].click()
+</script></html>

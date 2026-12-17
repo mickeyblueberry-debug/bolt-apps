@@ -1,0 +1,5 @@
+Verified signature and archive content with official readPack
+SHA256 0512aac29e7389f5fa25e29afad9a5303224f17c9ab9aaa475557b69759071dc
+17 manifest tests passed using an independent JS runner
+1200 cross-checks passed for all count pairs and 12 paste formats
+13 malformed batches rejected

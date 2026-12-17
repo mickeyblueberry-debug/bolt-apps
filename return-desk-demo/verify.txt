@@ -1,0 +1,9 @@
+
+Estimate, Bolt checks again at install (it may rate the app higher):
+  tier 2, risk medium
+  signer: not signed yet: ./bolt-apps pack signs it with your key
+  can: copy results to your clipboard
+  can: read what you type or paste in the launcher
+  files: utilities/kitback.yaml
+  This is an estimate. Bolt reads the files itself at install and may rate them higher. Bolt asks the installer to confirm. A device whose company policy allows only approved apps refuses a pack signed only by its author.
+no known install problems found. Bolt parses every app file again at install.

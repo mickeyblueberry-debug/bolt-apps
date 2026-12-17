@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "kind": "pack",
+  "findings": [],
+  "confirm": {
+    "tier": 2,
+    "risk": "medium",
+    "estimate": true,
+    "permissions": [
+      {
+        "id": "copies_to_clipboard",
+        "text": "copy results to your clipboard"
+      },
+      {
+        "id": "reads_launcher_input",
+        "text": "read what you type or paste in the launcher"
+      }
+    ],
+    "reasons": [],
+    "apps": [
+      {
+        "id": "kitback",
+        "tier": 2
+      }
+    ],
+    "files": [
+      {
+        "path": "utilities/kitback.yaml",
+        "kind": "user_utility",
+        "sha256": "314832cd595a67e68cd6f812bf6952381a2e41057eb39b0727d3dc9354788951"
+      }
+    ],
+    "signer": "self-signed by key 1dd166239e56e3570635a260a6b348fb544ff31fdf08ccb751b184bf9cda0d47; identity is not verified",
+    "note": "This is an estimate. Bolt reads the files itself at install and may rate them higher. Bolt asks the installer to confirm. A device whose company policy allows only approved apps refuses a pack signed only by its author."
+  }
+}
